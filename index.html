@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>하루</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#14122a">
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+         font-family: system-ui, -apple-system, "Malgun Gothic", sans-serif; color: #fff;
+         background: radial-gradient(circle at 50% 40%, #221e46, #0a0a18); text-align: center; }
+  .box { padding: 32px 24px; max-width: 360px; }
+  img { width: 128px; height: 128px; border-radius: 28px; box-shadow: 0 10px 30px rgba(0,0,0,.35); }
+  h1 { font-size: 28px; margin: 18px 0 6px; }
+  p { opacity: .85; line-height: 1.5; margin: 6px 0 20px; }
+  button, a.btn { display: block; width: 100%; box-sizing: border-box; margin: 10px 0; padding: 14px;
+         border: 0; border-radius: 14px; font-size: 17px; font-weight: 700; text-decoration: none; }
+  button { background: linear-gradient(90deg,#ffb36e,#ff6e96,#aa64ff); color: #fff; }
+  a.btn { background: rgba(255,255,255,.18); color: #fff; }
+  .hide { display: none; }
+</style>
+</head>
+<body>
+<div class="box">
+  <img src="icon-512.png" alt="">
+  <h1>하루</h1>
+  <p id="msg">숙제 상황판을 앱으로 설치할 수 있어요.</p>
+  <button id="install" class="hide">설치하기</button>
+  <a class="btn" id="open" href="#">상황판 열기</a>
+</div>
+<script>
+  const BOARD = "https://claude.ai/artifact/VvGbSo3xbNK5uwwvmnzrwv";
+  document.getElementById("open").href = BOARD;
+  const standalone = matchMedia("(display-mode: standalone)").matches ||
+                     matchMedia("(display-mode: minimal-ui)").matches;
+  if (standalone || new URLSearchParams(location.search).has("app")) {
+    document.getElementById("msg").textContent = "상황판 여는 중…";
+    location.replace(BOARD);
+  }
+  if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");
+  let prompt = null;
+  addEventListener("beforeinstallprompt", e => {
+    e.preventDefault(); prompt = e;
+    document.getElementById("install").classList.remove("hide");
+  });
+  document.getElementById("install").addEventListener("click", async () => {
+    if (!prompt) return;
+    prompt.prompt(); await prompt.userChoice; prompt = null;
+    document.getElementById("install").classList.add("hide");
+  });
+</script>
+</body>
+</html>
