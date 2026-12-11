@@ -2,9 +2,18 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
+<script>
+  // 앱으로 열면 아무것도 그리지 않고 바로 상황판으로 (로딩 화면 없음)
+  if (matchMedia("(display-mode: standalone)").matches || matchMedia("(display-mode: minimal-ui)").matches ||
+      new URLSearchParams(location.search).has("app")) {
+    document.documentElement.style.background = "#0f1432";
+    location.replace("https://claude.ai/artifact/VvGbSo3xbNK5uwwvmnzrwv");
+    document.write('<style>body{display:none}</style>');
+  }
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>하루</title>
-<link rel="manifest" href="manifest.webmanifest">
+<link rel="manifest" href="manifest.webmanifest?v=5">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" as="image" href="splash.jpg">
@@ -77,10 +86,7 @@
               matchMedia("(display-mode: minimal-ui)").matches ||
               new URLSearchParams(location.search).has("app");
   if (app) {
-    // 앱으로 열었을 땐 그림만 보여 주고 상황판으로
     document.getElementById("card").classList.add("hide");
-    document.getElementById("mark").classList.remove("hide");
-    setTimeout(() => location.replace(BOARD), 700);
   }
   if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");
   let prompt = null;
